@@ -16,14 +16,16 @@ int main()
         };
     //printImage(input_image);
     //vec filteredImage = applyKernel(input_image);
-    vec normal = minMaxNormalization(input_image);
-    
+    //vec normal = minMaxNormalization(input_image);
+    /*
     for (size_t i = 0; i < normal.size(); ++i) {
         for (size_t j = 0; j < normal[i].size(); ++j) {
             std::cout << normal[i][j] << " ";
         }
         std::cout << std::endl;
     }
-    std::cout << normal[0][9];
+    */
+    //std::cout << normal[0][9];
+    minMaxNormalization(input_image);
     return 0;
 }

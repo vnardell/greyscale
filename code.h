@@ -6,4 +6,4 @@ using vec = vector<vector<int>>;
 
 void printImage(const vec& image);
 vec applyKernel(const vec& image);
-vec minMaxNormalization(vec& image);
+void minMaxNormalization(vec& image);

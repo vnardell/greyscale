@@ -144,12 +144,12 @@ TEST_CASE("testing the minMaxNormalization() function.", "[10 points]") {
             {-50,   0,    50,   100,  150, 200, 250, 300, 350, 400}
         };
 
-        vec outputImage = minMaxNormalization(image);
+        minMaxNormalization(image);
 
-        REQUIRE(outputImage[0][0] == 0);    // Check top-left corner
-        REQUIRE(outputImage[0][9] == 177);  // Check top-right corner
-        REQUIRE(outputImage[4][0] == 79);   // Check bottom-left corner
-        REQUIRE(outputImage[4][9] == 255);  // Check bottom-right corner
+        REQUIRE(image[0][0] == 0);    // Check top-left corner
+        REQUIRE(image[0][9] == 177);  // Check top-right corner
+        REQUIRE(image[4][0] == 79);   // Check bottom-left corner
+        REQUIRE(image[4][9] == 255);  // Check bottom-right corner
     }
 }
 
@@ -165,13 +165,13 @@ TEST_CASE("testing the minMaxNormalization() function for for out of range value
             {50, 150, 250, 350, 450}
         };
 
-        vec outputImage = minMaxNormalization(image);
+        minMaxNormalization(image);
 
         // Check that the output image has values within the [0, 255] range
         for (int i = 0; i < image.size(); i++) {
             for (int j = 0; j < image[i].size(); j++) {
-                REQUIRE(outputImage[i][j] >= 0);
-                REQUIRE(outputImage[i][j] <= 255);
+                REQUIRE(image[i][j] >= 0);
+                REQUIRE(image[i][j] <= 255);
             }
         }
     }
@@ -206,10 +206,10 @@ TEST_CASE("testing the minMaxNormalization() function on negative pixels", "[10 
             {-50,  -50,  -50,  -50,  -200}
         };
 
-        vec outputImage = minMaxNormalization(image);
+        minMaxNormalization(image);
 
-        REQUIRE(outputImage[2][2] == 0);
-        REQUIRE(outputImage[1][1] == 0);
-        REQUIRE(outputImage[3][3] == 0);
+        REQUIRE(image[2][2] == 0);
+        REQUIRE(image[1][1] == 0);
+        REQUIRE(image[3][3] == 0);
     }
 }

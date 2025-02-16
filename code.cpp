@@ -67,7 +67,7 @@ vec applyKernel(const vec& image)
 return filteredImage;
 }
 
-vec minMaxNormalization(vec& image)
+void minMaxNormalization(vec& image)
 {
     size_t numRow = image.size();
     size_t numCol = image[0].size();
@@ -75,7 +75,6 @@ vec minMaxNormalization(vec& image)
     int newMax {255};
     int max = image[0][0];
     int min = image[0][0];
-    vec normal(numRow, vector<int>(numCol, 0));
 
     for (size_t i = 0; i < numRow; i++) {
         for (size_t j = 0; j < numCol; j++)
@@ -88,8 +87,10 @@ vec minMaxNormalization(vec& image)
     for (size_t i = 0; i < numRow; i++) {
         for (size_t j = 0; j < numCol; j++){
             double newVal = (image[i][j]- min)/double((max-min)) * (newMax - newMin);
-            normal[i][j] = int(newVal);
+            image[i][j] = int(newVal);
+            std::cout << image[i][j] << "\t";
         }
+         std::cout << std::endl;
         }
-    return normal;
+
 }
